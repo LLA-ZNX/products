@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文脉兴农 | 农产品文创智能搜索平台</title>
+    <style>
+        /* 样式代码保持不变，使用之前的完整样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);
+            color: #1e293b;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0b3b2f 0%, #1b5e3f 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .logo h1:before {
+            content: "🌾";
+            margin-right: 8px;
+        }
+
+        .logo p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .ai-assistant-section {
+            background: linear-gradient(135deg, #0b5e3c 0%, #2e7d32 100%);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 40px;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .ai-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ai-subtitle {
+            opacity: 0.9;
+            margin-bottom: 24px;
+            font-size: 1rem;
+        }
+
+        .ai-chat-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #fafaf5;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .message.ai .message-avatar {
+            background: linear-gradient(135deg, #0b5e3c, #2e7d32);
+        }
+
+        .message.user .message-avatar {
+            background: #1e3c2c;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .message.ai .message-content {
+            background: #f1f8e9;
+            color: #1e293b;
+            border: 1px solid #c8e6c9;
+        }
+
+        .message.user .message-content {
+            background: #1e3c2c;
+            color: white;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 16px 20px;
+            background: white;
+            border-top: 1px solid #e8f0e8;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid #c8e6c9;
+            border-radius: 30px;
+            outline: none;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .chat-input:focus {
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+        }
+
+        .chat-send-btn {
+            margin-left: 12px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #0b5e3c, #2e7d32);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .chat-send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+        }
+
+        .search-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        .search-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #0b3b2f;
+        }
+
+        .search-subtitle {
+            color: #5e6b5e;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 1rem;
+            border: 2px solid #c8e6c9;
+            border-radius: 16px;
+            transition: all 0.3s;
+            outline: none;
+            font-family: inherit;
+            background: white;
+        }
+
+        .search-input:focus {
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, #0b5e3c, #2e7d32);
+            color: white;
+            border: none;
+            padding: 0 36px;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+        }
+
+        .quick-tags {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tag {
+            padding: 8px 20px;
+            background: #e8f5e9;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: #2e7d32;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #c8e6c9;
+        }
+
+        .tag:hover {
+            background: #c8e6c9;
+            transform: translateY(-2px);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 24px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid rgba(200, 230, 201, 0.5);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            background: white;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #5e6b5e;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0b5e3c;
+        }
+
+        .stat-desc {
+            font-size: 0.8rem;
+            color: #8b9a8b;
+            margin-top: 8px;
+        }
+
+        .results-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e8f0e8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #0b3b2f;
+        }
+
+        .result-count {
+            color: #8b9a8b;
+            font-size: 0.9rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background: #fefef7;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #e8f0e8;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            border-color: #c8e6c9;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+            transform: translateY(-2px);
+        }
+
+        .product-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0b5e3c;
+            margin-bottom: 8px;
+        }
+
+        .product-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #e8f5e9;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: #2e7d32;
+            margin-bottom: 12px;
+        }
+
+        .product-details {
+            margin-top: 12px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #f0f4f0;
+            font-size: 0.85rem;
+        }
+
+        .detail-label {
+            color: #8b9a8b;
+        }
+
+        .detail-value {
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        .cultural-tag {
+            background: #fef3e8;
+            color: #b45309;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            display: inline-block;
+            margin-top: 12px;
+        }
+
+        .btn-view {
+            margin-top: 16px;
+            padding: 10px 20px;
+            background: white;
+            border: 1px solid #c8e6c9;
+            border-radius: 12px;
+            width: 100%;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            color: #2e7d32;
+        }
+
+        .btn-view:hover {
+            background: #e8f5e9;
+            border-color: #2e7d32;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            max-width: 600px;
+            width: 90%;
+            padding: 32px;
+            position: relative;
+            animation: slideIn 0.3s ease;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0b5e3c;
+            margin-bottom: 20px;
+        }
+
+        .modal-body {
+            color: #475569;
+            line-height: 1.8;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+
+        .modal-close:hover {
+            color: #1e293b;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #8b9a8b;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            color: #8b9a8b;
+        }
+
+        .footer {
+            background: #0b3b2f;
+            color: #a5c6a5;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            font-size: 0.85rem;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .tab-btn {
+            padding: 10px 24px;
+            background: #e8f5e9;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            color: #2e7d32;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #0b5e3c, #2e7d32);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            .search-section, .ai-assistant-section {
+                padding: 24px;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .message-content {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>文脉兴农</h1>
+                <p>农产品 · 文创 · 智能搜索平台</p>
+            </div>
+            <div class="nav-links">
+                <a onclick="showHome()">首页</a>
+                <a onclick="showInsights()">数据洞察</a>
+                <a onclick="showAI()">AI智能助手</a>
+                <a onclick="showAbout()">关于我们</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container" id="mainContainer">
+        <div id="homePage">
+            <div class="search-section">
+                <h2 class="search-title">🌾 智能搜索引擎</h2>
+                <p class="search-subtitle">输入关键词，搜索农产品或文创产品详细信息</p>
+                <div class="search-box">
+                    <div class="search-input-wrapper">
+                        <input type="text" class="search-input" id="searchInput"
+                               placeholder="搜索产品名称、产地、类别... 例如：口红、茶叶、人参、大闸蟹">
+                    </div>
+                    <button class="search-btn" id="searchBtn">🔍 搜索</button>
+                </div>
+                <div class="quick-tags">
+                    <span class="tag" data-keyword="口红">💄 口红</span>
+                    <span class="tag" data-keyword="茶叶">🍃 茶叶</span>
+                    <span class="tag" data-keyword="人参">🌿 人参</span>
+                    <span class="tag" data-keyword="大闸蟹">🦀 大闸蟹</span>
+                    <span class="tag" data-keyword="大米">🍚 大米</span>
+                    <span class="tag" data-keyword="故宫">🏛️ 故宫</span>
+                    <span class="tag" data-keyword="敦煌">🎨 敦煌</span>
+                    <span class="tag" data-keyword="苹果">🍎 苹果</span>
+                </div>
+            </div>
+
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card" onclick="showInsights()">
+                    <div class="stat-label">农产品总数</div>
+                    <div class="stat-value" id="totalProducts">-</div>
+                    <div class="stat-desc">覆盖全国34个省级行政区</div>
+                </div>
+                <div class="stat-card" onclick="showInsights()">
+                    <div class="stat-label">文创产品</div>
+                    <div class="stat-value" id="totalWenchuang">-</div>
+                    <div class="stat-desc">12大系列 · 非遗传承</div>
+                </div>
+                <div class="stat-card" onclick="showAI()">
+                    <div class="stat-label">AI助手</div>
+                    <div class="stat-value" id="aiStatus">在线</div>
+                    <div class="stat-desc">DeepSeek大模型</div>
+                </div>
+                <div class="stat-card" onclick="showAI()">
+                    <div class="stat-label">智能推荐</div>
+                    <div class="stat-value" id="smartCount">-</div>
+                    <div class="stat-desc">AI实时对话服务</div>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div class="section-header">
+                    <h3 class="section-title">📋 搜索结果</h3>
+                    <span class="result-count" id="resultCount">等待搜索...</span>
+                </div>
+                <div class="tab-buttons">
+                    <button class="tab-btn active" id="tabAgri" onclick="switchTab('agri')">🌾 农产品</button>
+                    <button class="tab-btn" id="tabWc" onclick="switchTab('wc')">🎨 文创产品</button>
+                </div>
+                <div id="searchResults">
+                    <div class="loading" style="text-align: center; padding: 60px;">
+                        <p>✨ 输入关键词开始搜索</p>
+                        <p style="font-size: 0.85rem; color: #8b9a8b; margin-top: 8px;">试试搜索：口红、茶叶、人参、大闸蟹、故宫...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="insightsPage" style="display: none;">
+            <div class="results-section">
+                <div class="section-header">
+                    <h3 class="section-title">📊 数据洞察分析</h3>
+                </div>
+                <div id="insightsContent"></div>
+            </div>
+        </div>
+
+        <div id="aiPage" style="display: none;">
+            <div class="ai-assistant-section">
+                <div class="ai-title">
+                    <span>🤖</span>
+                    <span>文脉兴农AI智能助手</span>
+                </div>
+                <div class="ai-subtitle">
+                    基于DeepSeek大语言模型，为您提供农产品文化解读、文创搭配建议、农业知识问答服务
+                </div>
+                <div class="ai-chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message ai">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                您好！我是文脉兴农AI助手，基于DeepSeek大语言模型为您服务。<br><br>
+                                我可以为您提供：<br>
+                                • 农产品文化内涵深度解读<br>
+                                • 文创产品搭配创意建议<br>
+                                • 地方特产知识问答<br>
+                                • 节日送礼智能推荐方案<br>
+                                • 农产品选购指南<br><br>
+                                请问有什么可以帮您？
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" id="chatInput" placeholder="输入您的问题，例如：西湖龙井有什么文化故事？中秋节送什么礼物好？">
+                        <button class="chat-send-btn" id="sendBtn" onclick="sendMessage()">发送</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-section" style="margin-top: 20px;">
+                <div class="section-header">
+                    <h3 class="section-title">💡 热门问题推荐</h3>
+                </div>
+                <div class="quick-tags">
+                    <span class="tag" onclick="askQuestion('西湖龙井有什么文化故事和历史渊源？')">🍃 西湖龙井文化故事</span>
+                    <span class="tag" onclick="askQuestion('中秋节适合送什么农产品礼品？请给出详细推荐')">🌕 中秋节送礼推荐</span>
+                    <span class="tag" onclick="askQuestion('长白山人参怎么吃效果最好？有什么注意事项？')">🌿 人参食用方法</span>
+                    <span class="tag" onclick="askQuestion('阳澄湖大闸蟹为什么这么有名？怎么挑选？')">🦀 大闸蟹文化</span>
+                    <span class="tag" onclick="askQuestion('普洱茶有什么养生功效？如何辨别好坏？')">🍵 普洱茶功效</span>
+                    <span class="tag" onclick="askQuestion('北京烤鸭的由来和制作工艺是什么？')">🦆 北京烤鸭历史</span>
+                    <span class="tag" onclick="askQuestion('文创产品怎么搭配农产品送礼更有心意？请举例说明')">🎁 文创搭配建议</span>
+                    <span class="tag" onclick="askQuestion('五常大米为什么好吃？和其他大米有什么区别？')">🍚 五常大米特点</span>
+                    <span class="tag" onclick="askQuestion('宁夏枸杞怎么吃最养生？每天吃多少合适？')">✨ 枸杞养生</span>
+                    <span class="tag" onclick="askQuestion('推荐一些适合送长辈的农产品礼盒')">👴 长辈送礼推荐</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div class="modal-header" id="modalTitle"></div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>🌾 文脉兴农 | 基于DeepSeek大模型的农产品文创智能搜索平台 | 传承中华文化，助力乡村振兴</p>
+        <p style="margin-top: 8px;">数据来源：全国农产品商务信息平台 · 文创产品数据库 · DeepSeek大模型实时问答</p>
+    </footer>
+
+    <script>
+        // ========== 关键修改：检测运行环境，动态设置API地址 ==========
+        // ========== 关键修改：检测运行环境，动态设置API地址 ==========
+      let API_BASE = '';
+
+      // 判断是否通过文件协议打开（双击打开）
+     if (window.location.protocol === 'file:') {
+      // 双击打开时，使用完整的后端地址
+       API_BASE = 'https://products.vans98po.workers.dev';  // 去掉 const
+       console.log('双击打开模式，API地址:', API_BASE);
+     } else {
+    // 通过服务器访问时，使用相对路径
+    API_BASE = '';
+    console.log('服务器模式，API地址:', API_BASE || '相对路径');
+}
+
+        let currentTab = 'agri';
+        let currentKeyword = '';
+
+        // 搜索功能
+        async function performSearch() {
+            const keyword = document.getElementById('searchInput').value.trim();
+            currentKeyword = keyword;
+
+            if (!keyword) {
+                document.getElementById('searchResults').innerHTML = `<div class="loading"><p>✨ 请输入关键词开始搜索</p><p style="font-size: 0.85rem;">试试搜索：口红、茶叶、人参、大闸蟹、故宫...</p></div>`;
+                document.getElementById('resultCount').textContent = '等待搜索...';
+                return;
+            }
+
+            try {
+                const url = `${API_BASE}/api/search`;
+                console.log('请求地址:', url);
+
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({keyword: keyword, type: currentTab === 'agri' ? 'agricultural' : 'wenchuang'})
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                const products = currentTab === 'agri' ? (data.agricultural || []) : (data.wenchuang || []);
+                renderSearchResults(products, keyword);
+            } catch (error) {
+                console.error('搜索失败:', error);
+                document.getElementById('searchResults').innerHTML = `<div class="no-results"><p>😔 无法连接到后端服务</p><p style="font-size: 0.85rem; margin-top: 12px;">请确保后端已启动: python products.py</p><p style="font-size: 0.85rem;">然后访问 http://localhost:5000</p></div>`;
+                document.getElementById('resultCount').textContent = '连接失败';
+            }
+        }
+
+        function renderSearchResults(products, keyword) {
+            const container = document.getElementById('searchResults');
+            const resultCountSpan = document.getElementById('resultCount');
+
+            if (!products || products.length === 0) {
+                container.innerHTML = `<div class="no-results"><p>😔 未找到与 "${keyword}" 相关的${currentTab === 'agri' ? '农产品' : '文创产品'}</p><p style="font-size: 0.85rem; margin-top: 12px;">试试搜索：口红、茶叶、人参、大闸蟹、故宫...</p></div>`;
+                resultCountSpan.textContent = '暂无结果';
+                return;
+            }
+
+            resultCountSpan.textContent = `找到 ${products.length} 个${currentTab === 'agri' ? '农产品' : '文创产品'}`;
+
+            const icons = {
+                '茶叶': '🍃', '水果': '🍎', '粮食': '🌾', '水产': '🦐',
+                '滋补品': '🌿', '小吃': '🍜', '蔬菜': '🥬', 'default': '📦'
+            };
+
+            const html = `<div class="products-grid">${products.slice(0, 20).map(product => {
+                const icon = icons[product.category] || (product.series === '故宫系列' ? '🏛️' : product.series === '敦煌系列' ? '🎨' : '📦');
+                return `
+                    <div class="product-card" onclick="showProductDetail('${escapeHtml(product.name)}')">
+                        <div class="product-icon">${icon}</div>
+                        <div class="product-name">${escapeHtml(product.name)}</div>
+                        <div class="product-badge">${escapeHtml(product.category || product.series)}</div>
+                        <div class="product-details">
+                            <div class="detail-row"><span class="detail-label">📍 产地</span><span class="detail-value">${escapeHtml(product.origin)}</span></div>
+                            <div class="detail-row"><span class="detail-label">💰 参考价格</span><span class="detail-value">¥${product.price}</span></div>
+                            ${currentTab === 'agri' ? `
+                                <div class="detail-row"><span class="detail-label">📊 健康度</span><span class="detail-value">${product.health}分</span></div>
+                                <div class="detail-row"><span class="detail-label">⭐ 知名度</span><span class="detail-value">${product.popularity}分</span></div>
+                            ` : `
+                                <div class="detail-row"><span class="detail-label">📈 月销量</span><span class="detail-value">${(product.sales || 0).toLocaleString()}</span></div>
+                                <div class="detail-row"><span class="detail-label">🎁 送礼属性</span><span class="detail-value">${product.giftAttr === 1 ? '✅ 非常适合送礼' : '一般'}</span></div>
+                            `}
+                        </div>
+                        <div class="cultural-tag">🏺 ${escapeHtml(product.culture)}</div>
+                        <button class="btn-view">查看详情 →</button>
+                    </div>
+                `;
+            }).join('')}</div>`;
+            container.innerHTML = html;
+        }
+
+        async function showProductDetail(name) {
+            try {
+                const response = await fetch(`${API_BASE}/api/product/${encodeURIComponent(name)}`);
+                const result = await response.json();
+
+                if (result.error) {
+                    alert('未找到产品详情');
+                    return;
+                }
+
+                const product = result.data;
+                let detailHtml = '';
+                if (result.type === 'agricultural') {
+                    detailHtml = `
+                        <p><strong>产品名称：</strong>${product.name}</p>
+                        <p><strong>产地：</strong>${product.origin}</p>
+                        <p><strong>类别：</strong>${product.category}</p>
+                        <p><strong>参考价格：</strong>¥${product.price}</p>
+                        <p><strong>健康度：</strong>${product.health}分 / 100分</p>
+                        <p><strong>知名度：</strong>${product.popularity}分 / 100分</p>
+                        <p><strong>文化内涵：</strong>${product.culture}</p>
+                        <p><strong>产品介绍：</strong>${product.description}</p>
+                        <p><strong>标签：</strong>${(product.tags || []).join(' · ')}</p>
+                    `;
+                } else {
+                    detailHtml = `
+                        <p><strong>产品名称：</strong>${product.name}</p>
+                        <p><strong>系列：</strong>${product.series}</p>
+                        <p><strong>产地：</strong>${product.origin}</p>
+                        <p><strong>参考价格：</strong>¥${product.price}</p>
+                        <p><strong>月销量：</strong>${(product.sales || 0).toLocaleString()}件</p>
+                        <p><strong>送礼属性：</strong>${product.giftAttr === 1 ? '✅ 非常适合送礼' : '一般'}</p>
+                        <p><strong>用户评分：</strong>${((product.sentiment || 0.9) * 100).toFixed(0)}分</p>
+                        <p><strong>文化内涵：</strong>${product.culture}</p>
+                        <p><strong>产品介绍：</strong>${product.description}</p>
+                        <p><strong>标签：</strong>${(product.tags || []).join(' · ')}</p>
+                    `;
+                }
+
+                document.getElementById('modalTitle').innerHTML = `📦 ${product.name}`;
+                document.getElementById('modalBody').innerHTML = detailHtml;
+                document.getElementById('modal').style.display = 'flex';
+            } catch (error) {
+                console.error('获取详情失败:', error);
+                alert('获取产品详情失败');
+            }
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            const tabAgri = document.getElementById('tabAgri');
+            const tabWc = document.getElementById('tabWc');
+
+            if (tab === 'agri') {
+                tabAgri.classList.add('active');
+                tabWc.classList.remove('active');
+            } else {
+                tabWc.classList.add('active');
+                tabAgri.classList.remove('active');
+            }
+
+            if (currentKeyword) {
+                performSearch();
+            }
+        }
+
+        // AI聊天功能
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const chatMessages = document.getElementById('chatMessages');
+
+            const userMessageDiv = document.createElement('div');
+            userMessageDiv.className = 'message user';
+            userMessageDiv.innerHTML = `<div class="message-avatar">👤</div><div class="message-content">${escapeHtml(message)}</div>`;
+            chatMessages.appendChild(userMessageDiv);
+
+            input.value = '';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            const aiMessageDiv = document.createElement('div');
+            aiMessageDiv.className = 'message ai';
+            aiMessageDiv.innerHTML = `<div class="message-avatar">🤖</div><div class="message-content"><span style="display: inline-flex; gap: 4px;">🤔 思考中<span style="animation: pulse 1.5s ease-in-out infinite">...</span></span></div>`;
+            chatMessages.appendChild(aiMessageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/ai/chat`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({question: message})
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                const aiResponse = data.answer || "抱歉，我暂时无法回答这个问题。";
+
+                aiMessageDiv.innerHTML = `<div class="message-avatar">🤖</div><div class="message-content">${escapeHtml(aiResponse).replace(/\n/g, '<br>')}</div>`;
+            } catch (error) {
+                console.error('AI调用失败:', error);
+                aiMessageDiv.innerHTML = `<div class="message-avatar">🤖</div><div class="message-content">无法连接到AI服务，请确保后端已启动: python products.py</div>`;
+            }
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function askQuestion(question) {
+            document.getElementById('chatInput').value = question;
+            sendMessage();
+        }
+
+        // 统计数据加载
+        async function loadStats() {
+            try {
+                const response = await fetch(`${API_BASE}/api/stats`);
+                const stats = await response.json();
+                document.getElementById('totalProducts').textContent = stats.total_agricultural || 0;
+                document.getElementById('totalWenchuang').textContent = stats.total_wenchuang || 0;
+                document.getElementById('smartCount').textContent = 'DeepSeek';
+            } catch (error) {
+                console.error('加载统计数据失败:', error);
+                document.getElementById('totalProducts').textContent = '请启动后端';
+                document.getElementById('totalWenchuang').textContent = 'python products.py';
+            }
+        }
+
+        // 数据洞察页面
+        async function renderInsights() {
+            try {
+                const response = await fetch(`${API_BASE}/api/stats`);
+                const stats = await response.json();
+
+                const categoriesHtml = Object.entries(stats.category_counts || {}).map(([cat, count]) =>
+                    `<div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e0e8e0;">
+                        <span>${cat}</span><span style="font-weight: 600; color: #0b5e3c;">${count}种</span>
+                    </div>`
+                ).join('');
+
+                const originsHtml = Object.entries(stats.origin_counts || {}).map(([origin, count]) =>
+                    `<div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e0e8e0;">
+                        <span>${origin}</span><span style="font-weight: 600; color: #0b5e3c;">${count}种</span>
+                    </div>`
+                ).join('');
+
+                const seriesHtml = Object.entries(stats.series_counts || {}).map(([series, count]) =>
+                    `<div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e0e8e0;">
+                        <span>${series}</span><span style="font-weight: 600; color: #0b5e3c;">${count}款</span>
+                    </div>`
+                ).join('');
+
+                document.getElementById('insightsContent').innerHTML = `
+                    <div class="stats-grid" style="margin-bottom: 30px;">
+                        <div class="stat-card"><div class="stat-label">农产品均价</div><div class="stat-value">¥${stats.avg_price || 0}</div><div class="stat-desc">覆盖${Object.keys(stats.origin_counts || {}).length}个产地</div></div>
+                        <div class="stat-card"><div class="stat-label">平均健康度</div><div class="stat-value">${stats.avg_health || 0}分</div><div class="stat-desc">营养品质评估</div></div>
+                        <div class="stat-card"><div class="stat-label">文创系列数</div><div class="stat-value">${Object.keys(stats.series_counts || {}).length}</div><div class="stat-desc">覆盖多元文化</div></div>
+                        <div class="stat-card"><div class="stat-label">总产品数</div><div class="stat-value">${(stats.total_agricultural || 0) + (stats.total_wenchuang || 0)}</div><div class="stat-desc">持续更新中</div></div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+                        <div style="background: #f8faf5; padding: 20px; border-radius: 16px;"><h4 style="margin-bottom: 16px; color: #0b5e3c;">📊 农产品类别分布</h4>${categoriesHtml}</div>
+                        <div style="background: #f8faf5; padding: 20px; border-radius: 16px;"><h4 style="margin-bottom: 16px; color: #0b5e3c;">📍 主要产地 TOP10</h4>${originsHtml}</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                        <div style="background: #f8faf5; padding: 20px; border-radius: 16px;"><h4 style="margin-bottom: 16px; color: #0b5e3c;">🎨 文创系列分布</h4>${seriesHtml}</div>
+                        <div style="background: #f8faf5; padding: 20px; border-radius: 16px;"><h4 style="margin-bottom: 16px; color: #0b5e3c;">💡 使用提示</h4><div style="padding: 8px 0; color: #5e6b5e;"><p>✓ 搜索框输入关键词查找产品</p><p>✓ 点击"AI智能助手"进行DeepSeek大模型对话</p><p>✓ 支持搜索：口红、茶叶、人参、大闸蟹等</p><p>✓ 点击产品卡片查看详细信息</p></div></div>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('加载洞察数据失败:', error);
+                document.getElementById('insightsContent').innerHTML = '<div class="loading">加载数据失败，请确保后端服务已启动: python products.py</div>';
+            }
+        }
+
+        function escapeHtml(str) { if (!str) return ''; return String(str).replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); }
+        function closeModal() { document.getElementById('modal').style.display = 'none'; }
+
+        function showHome() {
+            document.getElementById('homePage').style.display = 'block';
+            document.getElementById('insightsPage').style.display = 'none';
+            document.getElementById('aiPage').style.display = 'none';
+        }
+
+        function showInsights() {
+            document.getElementById('homePage').style.display = 'none';
+            document.getElementById('insightsPage').style.display = 'block';
+            document.getElementById('aiPage').style.display = 'none';
+            renderInsights();
+        }
+
+        function showAI() {
+            document.getElementById('homePage').style.display = 'none';
+            document.getElementById('insightsPage').style.display = 'none';
+            document.getElementById('aiPage').style.display = 'block';
+        }
+
+        function showAbout() {
+            document.getElementById('modalTitle').innerHTML = '🏮 关于文脉兴农';
+            document.getElementById('modalBody').innerHTML = `
+                <p><strong>文脉兴农</strong> 是一个基于DeepSeek大模型的农产品文创智能搜索平台。</p>
+                <p style="margin-top: 12px;">🌾 <strong>平台愿景</strong><br>让每一份农产品都承载文化，让每一件文创都连接土地。</p>
+                <p style="margin-top: 12px;">🔍 <strong>核心技术</strong><br>• DeepSeek大语言模型智能问答<br>• 智能搜索引擎<br>• 文化内涵知识图谱</p>
+                <p style="margin-top: 12px;">📊 <strong>数据规模</strong><br>• ${document.getElementById('totalProducts').textContent}种农产品<br>• ${document.getElementById('totalWenchuang').textContent}件文创产品<br>• DeepSeek大模型实时智能问答</p>
+                <p style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #e0e8e0; color: #0b5e3c;">© 2026 文脉兴农 · 传承中华文化，助力乡村振兴</p>
+            `;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        // 添加CSS动画
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0%, 100% { opacity: 0.3; }
+                50% { opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // 初始化
+        async function init() {
+            await loadStats();
+
+            const searchBtn = document.getElementById('searchBtn');
+            const searchInput = document.getElementById('searchInput');
+            const tags = document.querySelectorAll('.tag');
+
+            searchBtn.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', e => { if (e.key === 'Enter') performSearch(); });
+            tags.forEach(tag => { tag.addEventListener('click', () => { searchInput.value = tag.getAttribute('data-keyword'); performSearch(); }); });
+
+            document.getElementById('chatInput').addEventListener('keypress', e => { if (e.key === 'Enter') sendMessage(); });
+            document.getElementById('modal').addEventListener('click', e => { if (e.target === document.getElementById('modal')) closeModal(); });
+
+            // 默认搜索口红
+            setTimeout(() => { searchInput.value = '口红'; performSearch(); }, 100);
+        }
+
+        init();
+    </script>
+</body>
+</html>
